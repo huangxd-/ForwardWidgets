@@ -416,7 +416,17 @@ https://dm.lxlad.com
 
 ### 【v2版本】
 
-目前最新版本是从项目 https://github.com/huangxd-/danmu_api 一键导出的插件脚本，参数说明请直接看该项目README
+v2 插件由 [danmu_api](https://github.com/huangxd-/danmu_api) 项目维护。`danmu_api` 更新到 `main` 后，会由 GitHub Actions 自动构建 Forward/Rex 插件并发布到固定 Gist；本仓库的 `widgets.fwd` 已直接引用该 Gist，不再复制或同步 `widgets/danmu_auto.js`。
+
+单独安装或更新时直接使用以下地址（固定指向最新版）：
+
+```shell
+https://gist.githubusercontent.com/huangxd-/efef37c0c3d7962d44fc02926e911362/raw/logvar-danmu.js
+```
+
+插件参数、更新日志和问题反馈请直接查看 [`danmu_api` README](https://github.com/huangxd-/danmu_api)。仓库内原有的 `widgets/danmu_auto.js` 仅作历史归档，不再作为 v2 的最新版安装入口。
+
+本仓库通过 `.github/workflows/sync-danmu-widget-version.yml` 每 30 分钟检查一次该 Gist，发现版本更新后会自动修改 `widgets.fwd` 并提交；也可以在 Actions 页面手动运行 `Sync danmu v2 widget version`，无需配置额外密钥。
 
 ~~回合了danmu_api项目的特性，相对v1做了以下修改~~
 

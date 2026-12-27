@@ -1,0 +1,47 @@
+name: Sync danmu v2 widget version
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-danmu-widget-version
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sync version from Gist
+        id: sync
+        env:
+          DANMU_WIDGET_GIST_URL: https://gist.githubusercontent.com/huangxd-/efef37c0c3d7962d44fc02926e911362/raw/logvar-danmu.js
+        run: node scripts/sync_danmu_widget_version.js
+
+      - name: Commit version update
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.sync.outputs.version }}
+          PREVIOUS_VERSION: ${{ steps.sync.outputs.previous_version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add widgets.fwd
+          git commit -m "chore: sync danmu v2 widget ${PREVIOUS_VERSION} -> ${VERSION}"
+          git pull --rebase origin main
+          git push origin HEAD:main
